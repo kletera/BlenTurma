@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Design system – index.css
+   Tokens : couleurs, typographie, espacements
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Roboto:wght@400;700&display=swap");
+
+:root {
+  /* ------------------------------------------------------------------------
+     Palette de couleurs
+     ------------------------------------------------------------------------ */
+
+  /* Primary */
+  --color-primary-50: #f3f5fb;
+  --color-primary-100: #e4e9f7;
+  --color-primary-200: #c6d1ef;
+  --color-primary-300: #a2b3e4;
+  --color-primary-400: #6d8ad3;
+  --color-primary-500: #3462bf;
+  --color-primary-600: #2a50a0;
+  --color-primary-700: #213f80;
+  --color-primary-800: #1a3266;
+  --color-primary-900: #142650;
+
+  /* Neutral */
+  --color-neutral-50: #f5f6f7;
+  --color-neutral-100: #e9ebed;
+  --color-neutral-200: #d3d2d9;
+  --color-neutral-300: #abb1b8;
+  --color-neutral-400: #808a94;
+  --color-neutral-500: #5d6673;
+  --color-neutral-600: #424c59;
+  --color-neutral-700: #313945;
+  --color-neutral-800: #1e2530;
+  --color-neutral-900: #0e1b26;
+
+  /* Sémantique */
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-error: #dc2626;
+  --color-info: #0ea5e9;
+
+  /* ------------------------------------------------------------------------
+     Typographie
+     ------------------------------------------------------------------------ */
+
+  /* Familles */
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Roboto", sans-serif;
+
+  /* Graisses */
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+
+  /* Tailles */
+  --font-size-h1: 30px;
+  --font-size-h2: 28px;
+  --font-size-h3: 20px;
+  --font-size-body-lg: 18px;
+  --font-size-body: 16px;
+  --font-size-button: 16px;
+  --font-size-body-sm: 12px;
+
+  /* Interlignes */
+  --line-height-body: 1.5; /* 150 % */
+  --line-height-heading: 1.2; /* non précisé dans la maquette : à ajuster */
+
+  /* ------------------------------------------------------------------------
+     Espacements (échelle 4px)
+     ------------------------------------------------------------------------ */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  color: var(--color-neutral-900);
+  background-color: var(--color-primary-50);
+}
+
+/* Titres */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+}
+
+/* Texte */
+p {
+  margin: 0;
+}
+
+.text-lg {
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body);
+}
+
+.text-sm {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body);
+}
+
+/* Boutons */
+button {
+  font-family: var(--font-body);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-body);
+}
