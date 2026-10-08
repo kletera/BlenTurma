@@ -1,6 +1,8 @@
-import { useState } from 'react'
+// import { useState } from 'react'
 import { createBrowserRouter, RouterProvider,Outlet } from 'react-router-dom'
-import HeaderBase from './layouts/HeaderBase.jsx'
+import HeaderBase from './layouts/HeaderBase'
+import Footer from './layouts/Footer'
+import Accueil from './pages/Accueil'
 import PageError from './pages/PageError'
 
 const router=createBrowserRouter([
@@ -23,9 +25,7 @@ function Root(){
     <main>
       <Outlet/>
     </main>
-    <footer>
-      
-    </footer>
+    <Footer></Footer>
   </>
 }
 

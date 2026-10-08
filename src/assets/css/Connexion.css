@@ -1,0 +1,113 @@
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 100%;
+  max-width: 340px;
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-neutral-900);
+  border-radius: 20px;
+  background-color: var(--color-primary-200);
+  font-size: 14px;
+}
+
+.login-form-title {
+  text-align: center;
+}
+
+.login-form-subtitle {
+  margin-top: calc(var(--spacing-sm) * -1);
+  text-align: center;
+}
+
+.login-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.login-form-required {
+  color: var(--color-error);
+}
+
+.login-form-field input {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-neutral-900);
+  border-radius: var(--spacing-sm);
+  background-color: #fff;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-neutral-900);
+}
+
+.login-form-field input::placeholder {
+  color: var(--color-neutral-400);
+}
+
+.login-form-field input:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 1px;
+}
+
+.login-form-forgot {
+  align-self: center;
+  color: inherit;
+  font-size: var(--font-size-body-sm);
+  text-decoration: none;
+}
+
+.login-form-forgot:hover {
+  text-decoration: underline;
+}
+
+.login-form-submit {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-neutral-900);
+  border-radius: var(--spacing-sm);
+  background-color: var(--color-primary-500);
+  color: #fff;
+  font-size: var(--font-size-body-sm);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.login-form-submit:hover {
+  background-color: var(--color-primary-600);
+}
+
+.login-form-submit:focus-visible {
+  outline: 2px solid var(--color-neutral-900);
+  outline-offset: 2px;
+}
+
+/* Séparateur « ou » */
+.login-form-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-body-sm);
+}
+
+.login-form-divider::before,
+.login-form-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-neutral-900);
+}
+
+.login-form-signup {
+  text-align: center;
+  font-size: var(--font-size-body-sm);
+}
+
+.login-form-signup a {
+  margin-left: var(--spacing-xs);
+  color: inherit;
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.login-form-signup a:hover {
+  text-decoration: underline;
+}
