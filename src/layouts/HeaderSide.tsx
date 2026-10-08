@@ -1,6 +1,6 @@
 import { Bell, CalendarDays, Home, MessageCircle } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import "./Sidebar.css";
+import "./HeaderSide.css";
 
 type NavItem = {
   label: string;
@@ -32,17 +32,17 @@ export default function Sidebar({
 }: SidebarProps) {
   return (
     <aside
-      className={`sidebar ${collapsed ? "sidebar--collapsed" : ""}`}
+      className={`headerSide ${collapsed ? "headerSideCollapsed" : ""}`}
       aria-label="Navigation principale"
     >
-      <img className="sidebar__logo" src={logoSrc} alt="Logo" />
+      <img className="headerSideLogo" src={logoSrc} alt="Logo" />
 
-      <nav className="sidebar__nav">
-        <ul className="sidebar__list">
+      <nav className="headerSideNav">
+        <ul className="headerSideList">
           {NAV_ITEMS.map(({ label, href, icon: Icon }) => (
             <li key={label}>
               <a
-                className="sidebar__link"
+                className="headerSideLink"
                 href={href}
                 aria-label={collapsed ? label : undefined}
                 title={collapsed ? label : undefined}
@@ -55,12 +55,12 @@ export default function Sidebar({
         </ul>
       </nav>
 
-      <div className="sidebar__user">
-        <div className="sidebar__avatar">
+      <div className="headerSideUser">
+        <div className="headerSideAvatar">
           <img src={avatarSrc} alt={collapsed ? userName : ""} />
-          <span className="sidebar__status" title="En ligne" />
+          <span className="headerSideStatus" title="En ligne" />
         </div>
-        {!collapsed && <span className="sidebar__username">{userName}</span>}
+        {!collapsed && <span className="headerSideUsername">{userName}</span>}
       </div>
     </aside>
   );

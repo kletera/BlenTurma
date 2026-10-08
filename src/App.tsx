@@ -22,9 +22,7 @@ const router=createBrowserRouter([
 function Root(){
   return <>
     <HeaderBase></HeaderBase>
-    <main>
       <Outlet/>
-    </main>
     <Footer></Footer>
   </>
 }
