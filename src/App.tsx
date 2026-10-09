@@ -1,9 +1,10 @@
 // import { useState } from 'react'
 import { createBrowserRouter, RouterProvider,Outlet } from 'react-router-dom'
-import HeaderBase from './layouts/HeaderBase'
+import TopNavbar from './layouts/TopNavbar'
 import Footer from './layouts/Footer'
 import Accueil from './pages/Accueil'
 import PageError from './pages/PageError'
+import Connexion from './pages/Connexion'
 
 const router=createBrowserRouter([
   {
@@ -15,16 +16,26 @@ const router=createBrowserRouter([
         path:'',
         element:<Accueil/>
       },
+      {
+        path:'/connexion',
+        element:<Connexion/>
+      },
+      {
+        path:'/inscription',
+        element:""
+      }
     ]
-  }
+  },
 ])
 
 function Root(){
-  return <>
-    <HeaderBase></HeaderBase>
-      <Outlet/>
-    <Footer></Footer>
-  </>
+  return (
+    <div className='notConnect'>
+      <TopNavbar></TopNavbar>
+        <Outlet/>
+      <Footer></Footer>
+    </div>
+  );
 }
 
 function App() {

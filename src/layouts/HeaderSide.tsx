@@ -1,6 +1,8 @@
 import { Bell, CalendarDays, Home, MessageCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import "./HeaderSide.css";
+import PopUpNav from "../components/PopUpNav";
 
 type NavItem = {
   label: string;
@@ -22,20 +24,49 @@ type SidebarProps = {
   /** Image aléatoire par défaut */
   logoSrc?: string;
   avatarSrc?: string;
+  onAccount?: () => void;
+  onLogout?: () => void;
 };
 
 export default function Sidebar({
   collapsed = false,
   userName = "Nom",
-  logoSrc = "https://picsum.photos/seed/logo/200",
   avatarSrc = "https://i.pravatar.cc/150?img=12",
+  onAccount,
+  onLogout,
 }: SidebarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const userRef = useRef<HTMLDivElement>(null);
+
+  // Fermeture au clic extérieur et à la touche Échap
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (userRef.current && !userRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [menuOpen]);
+
+  const handleAction = (action?: () => void) => {
+    setMenuOpen(false);
+    action?.();
+  };
   return (
     <aside
-      className={`headerSide ${collapsed ? "headerSideCollapsed" : ""}`}
-      aria-label="Navigation principale"
-    >
-      <img className="headerSideLogo" src={logoSrc} alt="Logo" />
+      className={`headerSide ${collapsed ? "headerSideCollapsed" : ""}`}>
+      <img className="headerSideLogo" src="/LOGO.png" alt="Logo" />
 
       <nav className="headerSideNav">
         <ul className="headerSideList">
@@ -55,11 +86,21 @@ export default function Sidebar({
         </ul>
       </nav>
 
-      <div className="headerSideUser">
-        <div className="headerSideAvatar">
-          <img src={avatarSrc} alt={collapsed ? userName : ""} />
-          <span className="headerSideStatus" title="En ligne" />
-        </div>
+      <div className="avatarUser" ref={userRef} style={{marginTop: "auto"}}>
+        {menuOpen && (
+          <PopUpNav
+            className="headerSideMenu"
+            onAccount={() => handleAction(onAccount)}
+            onLogout={() => handleAction(onLogout)}
+          />
+        )}
+
+        <button
+          type="button" className="avatarPosition" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+          <img src={avatarSrc} alt={`Image de l'utilisateur ${userName}`} />
+          <span className="avatarStatus" title="En ligne" />
+        </button>
+
         {!collapsed && <span className="headerSideUsername">{userName}</span>}
       </div>
     </aside>

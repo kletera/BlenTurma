@@ -1,4 +1,4 @@
-.login-form {
+.loginForm {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
@@ -11,26 +11,26 @@
   font-size: 14px;
 }
 
-.login-form-title {
+.loginFormTitle {
   text-align: center;
 }
 
-.login-form-subtitle {
+.loginFormSubtitle {
   margin-top: calc(var(--spacing-sm) * -1);
   text-align: center;
 }
 
-.login-form-field {
+.loginFormField {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
 }
 
-.login-form-required {
+.loginFormRequired {
   color: var(--color-error);
 }
 
-.login-form-field input {
+.loginFormField input {
   padding: var(--spacing-sm) var(--spacing-md);
   border: 1px solid var(--color-neutral-900);
   border-radius: var(--spacing-sm);
@@ -40,27 +40,27 @@
   color: var(--color-neutral-900);
 }
 
-.login-form-field input::placeholder {
+.loginFormField input::placeholder {
   color: var(--color-neutral-400);
 }
 
-.login-form-field input:focus-visible {
+.loginFormField input:focus-visible {
   outline: 2px solid var(--color-primary-500);
   outline-offset: 1px;
 }
 
-.login-form-forgot {
+.loginFormForgot {
   align-self: center;
   color: inherit;
   font-size: var(--font-size-body-sm);
   text-decoration: none;
 }
 
-.login-form-forgot:hover {
+.loginFormForgot:hover {
   text-decoration: underline;
 }
 
-.login-form-submit {
+.loginFormSubmit {
   padding: var(--spacing-sm) var(--spacing-md);
   border: 1px solid var(--color-neutral-900);
   border-radius: var(--spacing-sm);
@@ -71,43 +71,43 @@
   transition: background-color 0.15s;
 }
 
-.login-form-submit:hover {
+.loginFormSubmit:hover {
   background-color: var(--color-primary-600);
 }
 
-.login-form-submit:focus-visible {
+.loginFormSubmit:focus-visible {
   outline: 2px solid var(--color-neutral-900);
   outline-offset: 2px;
 }
 
 /* Séparateur « ou » */
-.login-form-divider {
+.loginFormDivider {
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
   font-size: var(--font-size-body-sm);
 }
 
-.login-form-divider::before,
-.login-form-divider::after {
+.loginFormDivider::before,
+.loginFormDivider::after {
   content: "";
   flex: 1;
   height: 1px;
   background-color: var(--color-neutral-900);
 }
 
-.login-form-signup {
+.loginFormSignup {
   text-align: center;
   font-size: var(--font-size-body-sm);
 }
 
-.login-form-signup a {
+.loginFormSignup a {
   margin-left: var(--spacing-xs);
   color: inherit;
   font-weight: var(--font-weight-bold);
   text-decoration: none;
 }
 
-.login-form-signup a:hover {
+.loginFormSignup a:hover {
   text-decoration: underline;
 }

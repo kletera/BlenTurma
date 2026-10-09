@@ -136,3 +136,15 @@ button {
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-body);
 }
+/* Main */
+main{
+  margin:auto;
+  width:fit-content;
+}
+
+.notConnect{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+}

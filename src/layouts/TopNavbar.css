@@ -1,4 +1,4 @@
-.top-navbar {
+.topNavbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -7,7 +7,7 @@
   background-color: var(--color-neutral-600);
 }
 
-.top-navbar__brand img {
+.topNavbarBrand img {
   display: block;
   width: 66px;
   height: 66px;
@@ -16,26 +16,30 @@
   background-color: var(--color-neutral-200);
 }
 
-.top-navbar__actions {
+.topNavbarActions {
   display: flex;
   gap: var(--spacing-md);
 }
 
-.top-navbar__button {
+.topNavbarButton {
   padding: var(--spacing-sm) var(--spacing-lg);
   border: 0;
   border-radius: var(--spacing-sm);
   background-color: var(--color-primary-500);
-  color: #fff;
   cursor: pointer;
   transition: background-color 0.15s;
 }
 
-.top-navbar__button:hover {
+.topNavbarButton a{
+  color: #fff;
+  text-decoration: none;
+}
+
+.topNavbarButton:hover {
   background-color: var(--color-primary-600);
 }
 
-.top-navbar__button:focus-visible {
+.topNavbarButton:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }

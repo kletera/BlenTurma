@@ -70,28 +70,27 @@
 }
 
 /* Utilisateur */
-.headerSideUser {
+.avatarUser {
   display: flex;
   align-items: center;
   gap: var(--spacing-md);
-  margin-top: auto;
 }
 
-.headerSideAvatar {
+.avatarPosition {
   position: relative;
   width: 70px;
   height: 70px;
   flex-shrink: 0;
 }
 
-.headerSideAvatar img {
+.avatarPosition img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
 }
 
-.headerSideStatus {
+.avatarStatus {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -102,6 +101,6 @@
   background-color: var(--color-success);
 }
 
-.headerSideUsername {
+.avatarUsername {
   font-size: var(--font-size-body-lg);
 }
