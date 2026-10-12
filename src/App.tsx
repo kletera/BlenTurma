@@ -2,6 +2,7 @@
 import { createBrowserRouter, RouterProvider,Outlet } from 'react-router-dom'
 import TopNavbar from './layouts/TopNavbar'
 import Footer from './layouts/Footer'
+import HeaderSide from './layouts/HeaderSide'
 import Accueil from './pages/Accueil'
 import PageError from './pages/PageError'
 import Connexion from './pages/Connexion'

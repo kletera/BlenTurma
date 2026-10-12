@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState  } from "react";
+import type { SubmitEvent } from "react";
 import "../assets/css/Connexion.css";
 
 type LoginFormProps = {
@@ -9,7 +10,7 @@ export default function Connexion({ onSubmit }: LoginFormProps) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (event) => {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     onSubmit?.({ username, password });
   };
