@@ -1,0 +1,51 @@
+.messageInput {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 0 var(--spacing-md);
+  border-radius: var(--spacing-sm);
+  background-color: var(--color-neutral-300);
+  color: var(--color-neutral-700);
+}
+
+.messageInputAdd {
+  display: flex;
+  padding: var(--spacing-xs);
+  border: 0;
+  border-radius: var(--spacing-sm);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.messageInputAdd:hover {
+  background-color: var(--color-neutral-200);
+}
+
+.messageInputField {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-lg) 0;
+  border: 0;
+  background: none;
+  color: var(--color-neutral-900);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+}
+
+.messageInputField::placeholder {
+  color: var(--color-neutral-700);
+}
+
+.messageInputField:focus-visible {
+  outline: none;
+}
+
+.messageInput:focus-within {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 1px;
+}
+
+.messageInputAdd:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+}

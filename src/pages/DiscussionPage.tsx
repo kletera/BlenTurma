@@ -3,7 +3,7 @@ import { Search, User } from "lucide-react";
 import Message from "../components/Message";
 import type { MessageData } from "../components/Message";
 import MessageInput from "../components/MessageInput";
-import "./DiscussionPage.css";
+import "../assets/css/DiscussionPage.css";
 
 type Tab = "private" | "group";
 

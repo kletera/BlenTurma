@@ -1,5 +1,7 @@
 import { useState  } from "react";
 import type { SubmitEvent } from "react";
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
 import "../assets/css/Connexion.css";
 
 type LoginFormProps = {
@@ -9,10 +11,14 @@ type LoginFormProps = {
 export default function Connexion({ onSubmit }: LoginFormProps) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const { login } = useAuth()
+  const navigate = useNavigate()
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     onSubmit?.({ username, password });
+    login()
+    navigate('/actualite', { replace: true })
   };
 
   return (

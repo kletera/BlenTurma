@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 import { Plus } from "lucide-react";
-import "./MessageInput.css";
+import "../assets/css/MessageInput.css";
 
 type MessageInputProps = {
   onSend: (content: string) => void;

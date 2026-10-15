@@ -1,4 +1,4 @@
-import "./Message.css";
+import '../assets/css/Message.css'
 
 export type MessageData = {
   id: number;
@@ -12,9 +12,9 @@ type MessageProps = Omit<MessageData, "id">;
 export default function Message({ author, avatarSrc, content }: MessageProps) {
   return (
     <article className="message">
-      <img className="messageAvatar" src={avatarSrc} alt="" />
+      <img className="avatarImg" src={avatarSrc} alt="" />
       <div className="messageBody">
-        <p className="messageAuthor">{author}</p>
+        <p className="avatarUsername">{author}</p>
         <p className="messageContent">{content}</p>
       </div>
     </article>

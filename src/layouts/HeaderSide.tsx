@@ -95,9 +95,8 @@ export default function Sidebar({
           />
         )}
 
-        <button
-          type="button" className="avatarPosition" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
-          <img src={avatarSrc} alt={`Image de l'utilisateur ${userName}`} />
+        <button type="button" className="avatarPosition" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+          <img className="avatarImg" src={avatarSrc} alt={`Image de l'utilisateur ${userName}`} />
           <span className="avatarStatus" title="En ligne" />
         </button>
 
