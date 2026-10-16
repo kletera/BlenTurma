@@ -1,0 +1,45 @@
+.topNavbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-neutral-600);
+}
+
+.topNavbarBrand img {
+  display: block;
+  width: 66px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: var(--color-neutral-200);
+}
+
+.topNavbarActions {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.topNavbarButton {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: 0;
+  border-radius: var(--spacing-sm);
+  background-color: var(--color-primary-500);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.topNavbarButton a{
+  color: #fff;
+  text-decoration: none;
+}
+
+.topNavbarButton:hover {
+  background-color: var(--color-primary-600);
+}
+
+.topNavbarButton:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}

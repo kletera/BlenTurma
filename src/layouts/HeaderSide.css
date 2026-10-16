@@ -1,0 +1,103 @@
+.headerSide {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-lg);
+  width: 240px;
+  min-height: 100vh;
+  padding: var(--spacing-xl);
+  background-color: var(--color-neutral-600);
+  color: #fff;
+}
+
+.headerSideCollapsed {
+  width: 96px;
+  align-items: center;
+  padding: var(--spacing-md);
+}
+
+/* Logo */
+.headerSideLogo {
+  width: 100%;
+  border-radius: 32px;
+}
+
+.headerSideCollapsed .headerSideLogo {
+  width: 70px;
+  border-radius: 12px;
+}
+
+/* Navigation */
+.headerSideList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.headerSideCollapsed .sheaderSideList {
+  align-items: center;
+}
+
+.headerSideLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xs);
+  border-radius: var(--spacing-sm);
+  color: inherit;
+  font-size: var(--font-size-body-lg);
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.headerSideLink:hover {
+  background-color: var(--color-neutral-500);
+}
+
+.headerSideLink:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.headerSideLink svg {
+  flex-shrink: 0;
+}
+
+/* Utilisateur */
+.avatarUser {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.avatarPosition {
+  position: relative;
+  flex-shrink: 0;
+  background-color: transparent;
+  border: none;
+}
+
+.avatarImg {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.avatarStatus {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-neutral-600);
+  border-radius: 50%;
+  background-color: var(--color-success);
+}
+
+.avatarUsername {
+  font-size: var(--font-size-body-lg);
+}

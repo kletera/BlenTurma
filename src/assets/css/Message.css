@@ -1,0 +1,5 @@
+.message{
+    display: flex;
+    gap: var(--spacing-md);
+    width: 100%;
+}
