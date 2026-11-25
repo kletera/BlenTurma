@@ -1,17 +1,18 @@
-import { LogOut, User } from "lucide-react";
+import { User } from "lucide-react";
+import Deconnexion from "./Deconnexion ";
 
-type PopUpNav = {
+type PopUpNavProps = {
   onAccount?: () => void;
-  onLogout?: () => void;
-  /** Permet au parent de gérer le positionnement */
+  /** Appelé après la déconnexion, utile pour fermer le menu */
+  onClose?: () => void;
   className?: string;
 };
 
 export default function PopUpNav({
   onAccount,
-  onLogout,
+  onClose,
   className = "",
-}: PopUpNav) {
+}: PopUpNavProps) {
   return (
     <ul className={`userMenu ${className}`.trim()} role="menu">
       <li role="none">
@@ -26,15 +27,7 @@ export default function PopUpNav({
         </button>
       </li>
       <li role="none">
-        <button
-          type="button"
-          role="menuitem"
-          className="userMenuItem"
-          onClick={onLogout}
-        >
-          <LogOut size={28} strokeWidth={1.75} aria-hidden="true" />
-          <span>Déconnexion</span>
-        </button>
+        <Deconnexion onDone={onClose} />
       </li>
     </ul>
   );

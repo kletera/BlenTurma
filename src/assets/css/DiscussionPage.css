@@ -1,32 +1,57 @@
 .discussionPage {
+    /* Valeurs partagées */
+    --discussion-header-height: 78px;
+    --discussion-border: 1px solid var(--color-neutral-900);
+    --discussion-radius: var(--spacing-sm);
+
     display: flex;
-    background-color: var(--color-neutral-50);
     width: 100%;
+    height: 100vh;
+    height: 100dvh; /* mobile : tient compte de la barre d'adresse */
+    overflow: hidden; /* la page ne défile jamais, seule la liste de messages défile */
+    background-color: var(--color-neutral-50);
 }
 
-/* ---------- Colonne de gauche ---------- */
-.discussionSide {
+/* ---------- Structure (colonne de gauche + zone principale) ---------- */
+.discussionSide,
+.discussionMain {
     display: flex;
     flex-direction: column;
     min-height: 0;
-    border-right: 1px solid var(--color-neutral-900);
-    background-color: var(--color-neutral-500);
-    color: #fff;
+}
+
+.discussionSide {
+    border-right: var(--discussion-border);
     max-width: 400px;
 }
 
-.discussionSideHeader {
-    height: 78px;
-    flex-shrink: 0;
-    border-bottom: 1px solid var(--color-neutral-900);
+.discussionMain {
+    flex: 1;
+    min-width: 0;
 }
 
+/* Barres sombres (colonne de gauche + en-tête) */
+.discussionSide,
+.discussionHeader {
+    background-color: var(--color-neutral-500);
+    color: #fff;
+}
+
+/* Bandeaux de même hauteur alignés entre les deux colonnes */
+.discussionSideHeader,
+.discussionHeader {
+    height: var(--discussion-header-height);
+    flex-shrink: 0;
+    border-bottom: var(--discussion-border);
+}
+
+/* ---------- Colonne de gauche ---------- */
 .discussionSideTop {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-sm);
     padding: var(--spacing-sm);
-    border-bottom: 1px solid var(--color-neutral-900);
+    border-bottom: var(--discussion-border);
 }
 
 .discussionSearch {
@@ -34,8 +59,7 @@
     align-items: center;
     gap: var(--spacing-sm);
     padding: var(--spacing-xs) var(--spacing-md);
-    border: 1px solid var(--color-neutral-900);
-    border-radius: var(--spacing-sm);
+    border: var(--discussion-border);
     background-color: var(--color-neutral-50);
     color: var(--color-neutral-900);
 }
@@ -51,8 +75,6 @@
     border: 0;
     background: none;
     color: inherit;
-    font-family: var(--font-body);
-    font-size: var(--font-size-body);
 }
 
 .discussionSearch input:focus-visible {
@@ -65,32 +87,6 @@
     gap: var(--spacing-xs);
 }
 
-.discussionTab,
-.discussionChannel {
-    width: 100%;
-    border: 0;
-    background: none;
-    color: inherit;
-    font-family: var(--font-body);
-    font-size: var(--font-size-body);
-    font-weight: var(--font-weight-regular);
-    text-align: left;
-cursor: pointer;
-}
-
-.discussionTab {
-    padding: var(--spacing-sm) var(--spacing-md);
-    border-radius: var(--spacing-sm);
-}
-
-.discussionTab:hover {
-    background-color: var(--color-neutral-600);
-}
-
-.discussionTabActive {
-    background-color: var(--color-neutral-600);
-}
-
 .discussionChannels {
     flex: 1;
     margin: 0;
@@ -99,12 +95,54 @@ cursor: pointer;
     list-style: none;
 }
 
+/* ---------- Boutons (onglets, salons, profil) ---------- */
+.discussionTab,
+.discussionChannel,
+.discussionProfile {
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.discussionTab,
+.discussionChannel {
+    width: 100%;
+    text-align: left;
+}
+
+.discussionTab {
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
 .discussionChannel {
     padding: var(--spacing-xs) var(--spacing-sm);
 }
 
+.discussionProfile {
+    display: flex;
+    padding: var(--spacing-xs);
+}
+
+.discussionSearch,
+.discussionTab,
+.discussionProfile {
+    border-radius: var(--discussion-radius);
+}
+
+/* Police commune aux champs et boutons */
+.discussionTab,
+.discussionChannel,
+.discussionSearch input {
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-regular);
+}
+
+.discussionTab:hover,
 .discussionChannel:hover,
-.discussionChannelActive {
+.discussionProfile:hover,
+.discussionActive {
     background-color: var(--color-neutral-600);
 }
 
@@ -116,41 +154,16 @@ cursor: pointer;
 }
 
 /* ---------- Zone principale ---------- */
-.discussionMain {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-
 .discussionHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-md);
-    height: 78px;
-    flex-shrink: 0;
     padding: 0 var(--spacing-md);
-    border-bottom: 1px solid var(--color-neutral-900);
-    background-color: var(--color-neutral-500);
-    color: #fff;
 }
 
 .discussionHeader h1 {
     font-size: var(--font-size-h3);
-}
-
-.discussionProfile {
-    display: flex;
-    padding: var(--spacing-xs);
-    border: 0;
-    border-radius: var(--spacing-sm);
-    background: none;
-    color: inherit;
-    cursor: pointer;
-}
-
-.discussionProfile:hover {
-    background-color: var(--color-neutral-600);
 }
 
 .discussionMessages {
@@ -161,6 +174,18 @@ cursor: pointer;
     min-height: 0;
     padding: var(--spacing-md);
     overflow-y: auto;
+    overflow-anchor: none; /* la position est restaurée manuellement dans le TSX */
+}
+
+/* Emplacement fixe en haut de la liste (chargement / début de conversation) */
+.discussionHistoryStatus {
+    flex-shrink: 0;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-neutral-500);
+    font-size: var(--font-size-body);
 }
 
 .discussionComposer {
@@ -169,13 +194,7 @@ cursor: pointer;
 
 @media (max-width: 700px) {
     .discussionPage {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
-    }
-
-    .discussionSide {
-        max-height: 40vh;   
-        border-right: 0;
+        flex-direction: column;
     }
 
     .discussionSideHeader {

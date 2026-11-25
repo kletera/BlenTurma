@@ -1,4 +1,5 @@
 import { createBrowserRouter, RouterProvider, Outlet, Navigate } from 'react-router-dom'
+import { AuthProvider, useAuth } from './auth/AuthContext'
 import TopNavbar from './layouts/TopNavbar'
 import Footer from './layouts/Footer'
 import HeaderSide from './layouts/HeaderSide'
@@ -7,7 +8,7 @@ import PageError from './pages/PageError'
 import Connexion from './pages/Connexion'
 import DiscussionPage from './pages/DiscussionPage'
 import Actualiter from './pages/Actualiter'
-import { AuthProvider, useAuth } from './auth/AuthContext'
+import InscriptionEntreprise from './pages/InscriptionEntreprise'
 
 /* ---------- Layout VISITEUR (carré 1) ---------- */
 function VisitorLayout() {
@@ -48,7 +49,7 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <Accueil /> },
       { path: '/connexion', element: <Connexion /> },
-      { path: '/inscription', element: <div>Inscription</div> },
+      { path: '/inscription', element: <InscriptionEntreprise/> },
       // { path: '/politique-confidentialite', element: <Politique /> },
     ],
   },

@@ -18,10 +18,8 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 type SidebarProps = {
-  /** Version réduite : icônes seules */
   collapsed?: boolean;
   userName?: string;
-  /** Image aléatoire par défaut */
   logoSrc?: string;
   avatarSrc?: string;
   onAccount?: () => void;
