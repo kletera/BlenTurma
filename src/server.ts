@@ -5,7 +5,7 @@ import { app } from "./app.js";
 import { checkDatabaseConnection } from "./config/database.js";
 import { initSocket } from "./sockets/index.js";
 
-const port = Number(process.env.PORT ?? 3000);
+const port = Number(process.env.PORT);
 
 async function start(): Promise<void> {
   // On vérifie la base avant de démarrer : si elle ne répond pas, on s'arrête avec un message clair

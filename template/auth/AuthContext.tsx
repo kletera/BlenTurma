@@ -1,4 +1,4 @@
-// src/auth/AuthContext.tsx
+// template/auth/AuthContext.tsx
 import { createContext, useContext, useState, type ReactNode } from 'react'
 
 type AuthContextType = {
